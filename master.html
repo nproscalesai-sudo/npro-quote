@@ -737,7 +737,7 @@ html,body{background:#000}
 .oicbtn{display:block;text-align:center;text-decoration:none;margin-top:10px;padding:12px}
 .linkbtn{background:none;border:0;color:#555;text-decoration:underline;font-size:12px;padding:0}
 
-/* ===== NPRO QUOTE build 1 ===== */
+/* ===== NPRO QUOTE build 2 ===== */
 .qd{background:#fff;color:#1a1a1a;border:1px solid #d3d1c7;border-radius:8px;font-size:12px;line-height:1.45;margin:10px 0 12px;overflow:hidden;letter-spacing:0}
 .qd-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 12px 8px}
 .qd-from{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}.qd-from b{font-size:15px;line-height:1.3}.qd-from span{color:#5f5e5a;font-size:11.5px}
@@ -765,13 +765,14 @@ html,body{background:#000}
 .badge.utd{background:#111;color:#F5C21B}.badge.uto{background:#e4e9f2;color:#1F3864}
 /* QUOTE look: black header with mustard name, so it never looks like PARTNER */
 .appbar{background:#111!important;border-bottom:2px solid #F5C21B}.appbar .brand b{color:#F5C21B!important}.appbar .brand span{color:#fff!important}.appbar .hbtn{background:#F5C21B!important;color:#111!important}
+.qrev{background:#F5C21B;color:#111;border:0;border-radius:10px;font-weight:700;padding:11px;font-size:15px;cursor:pointer}
 </style>
 </head>
 <body class="pc">
 <div id="rotate"><div>↻</div>Please turn your phone upright (portrait) to use the NPRO QUOTE app.</div>
 <div id="app"></div>
 <div id="ov"></div>
-<script type="application/json" id="appdata">{"mode":"master","data":{"version":"2000-01-01T00:00:00.000Z","settings":{"supplier":"NISAN ELECTRONICS","address":"36, Pesh Industrial Premises, Off Telco Road, MIDC Bhosari, Pune - 411026","email":"nisanscale@gmail.com","gstin":"[to be added]","phone":"","priceRef":"NPRO/QL/2026-27/01","homeState":"Maharashtra","gst":18,"hsn":"8423","qValidDays":30,"defSubject":"Quotation for electronic weighing scales","defDelivery":"Within 7 days of PO","defPayment":"100% advance with PO","defFreight":"Ex-works Pune / at actuals","effDate":"2026-12-08","validMonths":3,"updateUrl":"https://nproscalesai-sudo.github.io/npro-quote/quote-data.json","regWa":"+91 9850898822","ghRepo":"nproscalesai-sudo/npro-quote","adminEmail":"punenisan@yahoo.com","pwHash":"d1c94aa0c00fd64b9c0355e8ad06a8a0d5fcd08fb473cefc7e1cdf6bcdac844f","terms":["This quotation is valid for {validity} days from the quotation date.","GST 18% extra as shown.","Legal Metrology stamping at actuals, applicable in Maharashtra only.","Warranty: 12 months from invoice date against manufacturing defects.","Service through authorised NPRO service centre.","Subject to Pune jurisdiction."]},"products":[],"dealers":[]},"web":true}</script>
+<script type="application/json" id="appdata">{"mode": "master", "data": {"version": "2000-01-01T00:00:00.000Z", "settings": {"supplier": "NISAN ELECTRONICS", "address": "36, Pesh Industrial Premises, Off Telco Road, MIDC Bhosari, Pune - 411026", "email": "nisanscale@gmail.com", "phone": "", "gstin": "", "priceRef": "NPRO/QL/2026-27/01", "homeState": "Maharashtra", "gst": 18, "hsn": "8423", "qValidDays": 30, "defSubject": "Quotation for electronic weighing scales", "defDelivery": "Within 7 days of PO", "defPayment": "100% advance with PO", "defFreight": "Ex-works Pune / at actuals", "effDate": "2026-12-08", "validMonths": 3, "updateUrl": "https://nproscalesai-sudo.github.io/npro-quote/quote-data.json", "regWa": "+91 9850898822", "ghRepo": "nproscalesai-sudo/npro-quote", "adminEmail": "punenisan@yahoo.com", "pwHash": "d1c94aa0c00fd64b9c0355e8ad06a8a0d5fcd08fb473cefc7e1cdf6bcdac844f", "terms": ["This quotation is valid for {validity} days from the quotation date.", "GST 18% extra as shown.", "Legal Metrology stamping at actuals, applicable in Maharashtra only.", "Warranty: 12 months from invoice date against manufacturing defects.", "Service through authorised NPRO service centre.", "Subject to Pune jurisdiction."]}, "products": [], "dealers": []}, "web": true}</script>
 <script id="lib1">/** @license
  *
  * jsPDF - PDF Document creation from JavaScript
@@ -3675,13 +3676,13 @@ function pubSet(){return JSON.parse(JSON.stringify(DATA.settings,function(k,v){r
 function kindOf(p){var pp=p.pid0?prodById(p.pid0):p;if(!pp)return "";if(p.pid0)return isSP(pp)?"Spare":"Load cell";return (BU(pp.brand||"")+(pp.group?" "+String(pp.group).replace(/^(ECO|NPRO)\s*[-–]\s*/i,"").replace(/\s*\([^)]*\)/,""):"")).trim()}
 function specStr(p){return specList(p).map(function(x){return /^(Max|Capacity|Type)$/.test(x[0])?x[0]+" "+x[1]:x[1]}).join(" · ")}
 function qDays(){return +DATA.settings.qValidDays||30}
-function nextPONo(){var d=new Date(),ds=String(d.getFullYear()).slice(2)+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2);var base="QT-"+ds+"-"+(digits(prof.mobile).slice(-4)||"0000");var n=hist.filter(function(h){return String(h.po.no).indexOf(base)===0}).length+1;return base+"-"+("0"+n).slice(-2)}
+function nextPONo(){var d=new Date(),ds=String(d.getFullYear()).slice(2)+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2);var base="QT-"+ds+"-"+(digits(prof.mobile).slice(-4)||"0000");var n=hist.filter(function(h){var x=String(h.po.no);return x.indexOf(base)===0&&!/-R\d+$/.test(x)}).length+1;return base+"-"+("0"+n).slice(-2)}
 function discAmt(basic,d){d=d||{};var v=+d.v||0;if(!(v>0))return 0;return r2(Math.min(basic,d.t==="amt"?v:basic*v/100))}
 function qTotals(lines,rg,disc){var t={qty:0,basic:0,stamp:0};lines.forEach(function(l){t.qty+=l.q;t.basic+=l.basic;t.stamp+=l.stampAmt});t.basic=r2(t.basic);t.stamp=r2(t.stamp);t.disc=discAmt(t.basic,disc);t.net=r2(t.basic-t.disc);t.taxable=r2(t.net+t.stamp);t.gst=r2(t.taxable*(+DATA.settings.gst||0)/100);t.cgst=rg===1?r2(t.gst/2):0;t.sgst=rg===1?r2(t.gst-t.cgst):0;t.igst=rg===1?0:t.gst;var raw=r2(t.taxable+t.gst);t.grand=Math.round(raw);t.round=r2(t.grand-raw);return t}
 function totals(lines,rg){return qTotals(lines.map(function(x){return {q:x.c.q,basic:x.l.basic,stampAmt:x.l.stampAmt}}),rg||region(),{})}
 function buildPO(prev){var L=cartLines(),x=prev||{},s=DATA.settings,ts=x.ts||Date.now(),rg=region();
  var o={no:x.no||nextPONo(),date:x.date||fmtDate(new Date(ts)),ts:ts,validTill:fmtDate(new Date(ts+qDays()*86400000)),days:qDays(),cust:JSON.parse(JSON.stringify(cust||{})),region:rg,sender:senderObj(),settings:pubSet(),plVer:DATA.version,
-  disc:x.disc||{t:"pct",v:0},subject:x.subject!=null?x.subject:(s.defSubject||"Quotation for electronic weighing scales"),enq:x.enq||"",delivery:x.delivery!=null?x.delivery:(s.defDelivery||""),payment:x.payment!=null?x.payment:(s.defPayment||""),freight:x.freight!=null?x.freight:(s.defFreight||""),remarks:x.remarks||"",
+  disc:x.disc||{t:"pct",v:0},subject:x.subject!=null?x.subject:(s.defSubject||"Quotation for electronic weighing scales"),enq:x.enq||"",delivery:x.delivery!=null?x.delivery:(s.defDelivery||""),payment:x.payment!=null?x.payment:(s.defPayment||""),freight:x.freight!=null?x.freight:(s.defFreight||""),remarks:x.remarks||"",revOf:x.revOf||"",revDate:x.revDate||"",
   lines:L.map(function(e){var pp=e.p.pid0?prodById(e.p.pid0):e.p;return {pid:e.p.id,mc:1,code:icode(e.p),model:mdesc(e.p),kind:kindOf(e.p),spec:specStr(e.p),hsn:String((pp&&pp.hsn)||s.hsn||"8423"),cap:e.p.cap,q:e.c.q,st:e.c.st!==false,rate:e.l.u.rate,stamp:e.l.u.stamp,basic:e.l.basic,stampAmt:e.l.stampAmt,slab:e.l.u.slab}}),status:x.status||"open"};
  o.t=qTotals(o.lines,rg,o.disc);return o}
 function recalcQ(po){po.t=qTotals(po.lines,po.region,po.disc)}
@@ -3712,7 +3713,7 @@ function qdocHTML(po){var t=po.t,s=po.settings,c=po.cust||{},S=po.sender||{},rg=
  '<div class="qd-logo"><img alt="NPRO" src="'+NPRO_LOGO+'"><i>Scales To Scale Up Trust</i></div></div>'+
  '<div class="qd-bar"><b>QUOTATION</b><span>'+esc(po.no)+' &middot; '+esc(po.date)+' &middot; Valid till '+esc(po.validTill)+'</span></div>'+
  '<div class="qd-two"><div><div class="qh">QUOTATION TO</div><b>'+esc(c.name)+'</b>'+(c.attn?'<span>Kind attn: '+esc(c.attn)+(c.desig?', '+esc(c.desig):'')+'</span>':'')+(c.addr||c.city||c.pin?'<span>'+esc([c.addr,c.city].filter(Boolean).join(", "))+(c.pin?' '+esc(c.pin):'')+'</span>':'')+'<span>'+esc(c.state||"")+'</span><span>'+(c.mobile?'+91 '+esc(digits(c.mobile)):'')+(c.email?' &middot; '+esc(c.email):'')+'</span>'+(c.gstin?'<span>GSTIN: '+esc(c.gstin)+'</span>':'')+'</div>'+
- '<div><div class="qh">QUOTATION DETAILS</div>'+(po.enq?'<span>Your enquiry ref: '+esc(po.enq)+'</span>':'')+'<span>Place of supply: '+esc(c.state||"")+'</span>'+(po.delivery?'<span>Delivery: '+esc(po.delivery)+'</span>':'')+(po.payment?'<span>Payment: '+esc(po.payment)+'</span>':'')+(po.freight?'<span>Freight: '+esc(po.freight)+'</span>':'')+'</div></div>'+
+ '<div><div class="qh">QUOTATION DETAILS</div>'+(po.revOf?'<span><b>Revised quotation</b> &ndash; replaces '+esc(po.revOf)+(po.revDate?' dt '+esc(po.revDate):'')+'</span>':'')+(po.enq?'<span>Your enquiry ref: '+esc(po.enq)+'</span>':'')+'<span>Place of supply: '+esc(c.state||"")+'</span>'+(po.delivery?'<span>Delivery: '+esc(po.delivery)+'</span>':'')+(po.payment?'<span>Payment: '+esc(po.payment)+'</span>':'')+(po.freight?'<span>Freight: '+esc(po.freight)+'</span>':'')+'</div></div>'+
  (po.subject?'<div class="qd-sub"><span>Subject:</span> '+esc(po.subject)+'</div>':'')+
  '<div class="qd-scroll"><table class="qd-items"><tr><th>#</th><th>Item and specification</th><th>HSN</th><th class="r">Qty</th><th class="r">Basic each</th><th class="r">Stamp each</th><th class="r">Basic total</th></tr>'+rows+'</table></div>'+
  '<table class="qd-sum">'+sum+'</table><div class="qd-words"><span>In words:</span> '+words(t.grand)+'</div>'+(po.remarks?'<div class="qd-words"><span>Remarks:</span> '+esc(po.remarks)+'</div>':'')+
@@ -3767,7 +3768,7 @@ function makePDF(po){var J=window.jspdf&&window.jspdf.jsPDF;if(!J){toast("PDF en
  var cw=(W-2*M-8)/2,L1=[],L2=[];doc.setFontSize(8.5);
  var add=function(arr,str,w){if(str)doc.splitTextToSize(String(str),w).forEach(function(z){arr.push(z)})};
  add(L1,c.attn?"Kind attn: "+c.attn+(c.desig?", "+c.desig:""):"",cw);add(L1,[c.addr,c.city].filter(Boolean).join(", ")+(c.pin?" "+c.pin:""),cw);add(L1,c.state,cw);add(L1,[(c.mobile?"+91 "+digits(c.mobile):""),c.email||""].filter(Boolean).join("  ·  "),cw);add(L1,c.gstin?"GSTIN: "+c.gstin:"",cw);
- add(L2,po.enq?"Your enquiry ref: "+po.enq:"",cw);add(L2,"Place of supply: "+(c.state||""),cw);add(L2,po.delivery?"Delivery: "+po.delivery:"",cw);add(L2,po.payment?"Payment: "+po.payment:"",cw);add(L2,po.freight?"Freight: "+po.freight:"",cw);
+ add(L2,po.revOf?"Revised quotation - replaces "+po.revOf+(po.revDate?" dt "+po.revDate:""):"",cw);add(L2,po.enq?"Your enquiry ref: "+po.enq:"",cw);add(L2,"Place of supply: "+(c.state||""),cw);add(L2,po.delivery?"Delivery: "+po.delivery:"",cw);add(L2,po.payment?"Payment: "+po.payment:"",cw);add(L2,po.freight?"Freight: "+po.freight:"",cw);
  doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.setTextColor(BRN[0],BRN[1],BRN[2]);txt("QUOTATION TO",M,y);txt("QUOTATION DETAILS",M+cw+8,y);
  doc.setTextColor(0);doc.setFontSize(9.5);var nm=doc.splitTextToSize(c.name||"",cw);txt(nm,M,y+4.5);doc.setFont("helvetica","normal");doc.setFontSize(8.5);var yy1=y+4.5+nm.length*4.2;L1.forEach(function(l,i){txt(l,M,yy1+i*4)});L2.forEach(function(l,i){txt(l,M+cw+8,y+4.5+i*4)});
  y=Math.max(yy1+L1.length*4,y+4.5+L2.length*4)+1;doc.setDrawColor(211,209,199);doc.line(M,y,W-M,y);y+=4;
@@ -3819,14 +3820,26 @@ function poText(po){var c=po.cust||{},t=po.t,rg=po.region,S=po.sender||{},P=S.pr
 /* ================= history ================= */
 function renderHist(){var h=installCard()+'<h2>My Quotations</h2><div class="bar muted">All quotations made on this device, with customer details.</div>';
  if(!hist.length)h+='<div class="bar muted">No quotations yet.</div>';
- hist.forEach(function(r,i){var po=r.po,c=po.cust||{};h+='<div class="bar hrow"><b>'+esc(po.no)+'</b> &middot; '+esc(po.date)+(po.cartKey==="current"?' <span class="badge unpaid">in progress</span>':'')+'<br><span class="muted">'+esc(c.name||"")+(c.city?' &middot; '+esc(c.city):'')+' &middot; '+po.lines.length+' item(s)</span> &middot; <b>&#8377; '+inr(po.t.grand)+'</b>'+
-  '<div class="sendgrid" style="margin:8px 0 0"><button class="b-main" data-ho="'+i+'">Open</button><button class="pdf" data-hp="'+i+'">PDF</button><button class="b-sec" data-hr="'+i+'">New quotation with same items</button></div></div>'});
+ hist.forEach(function(r,i){var po=r.po,c=po.cust||{};h+='<div class="bar hrow"><b>'+esc(po.no)+'</b> &middot; '+esc(po.date)+(po.cartKey==="current"?' <span class="badge unpaid">in progress</span>':'')+(po.revOf?' <span class="badge utd">revised</span>':'')+'<br><span class="muted">'+esc(c.name||"")+(c.city?' &middot; '+esc(c.city):'')+' &middot; '+po.lines.length+' item(s)</span> &middot; <b>&#8377; '+inr(po.t.grand)+'</b>'+
+  '<div class="sendgrid" style="margin:8px 0 0"><button class="b-main" data-ho="'+i+'">Open</button><button class="qrev" data-hv="'+i+'">Revise</button><button class="pdf" data-hp="'+i+'">PDF</button><button class="b-sec" data-hr="'+i+'">New quotation with same items</button></div></div>'});
  h+='<div class="bar"><b>Backup</b><div class="muted">Changing phone? Save a backup of your details and quotations, and restore it on the new phone.</div><div class="sendgrid"><button class="b-sec" data-a="backup">Save backup file</button><label class="b-sec" style="display:block;text-align:center;padding:11px;border-radius:10px;font-weight:600;margin:0;color:var(--navy);font-size:15px">Restore backup<input type="file" id="restore" accept=".json,application/json" style="display:none"></label></div></div>';
  h+='<div class="sendgrid"><button class="b-sec" data-a="chk-upd">Check for price-list update</button><button class="b-sec" data-a="go-help">How to use this app</button></div>';$("#main").innerHTML=h}
 function renderHelp(){var s=DATA.settings;$("#main").innerHTML='<h2>How to use</h2><div class="bar help"><b>1.</b> Tap <b>My Details</b> once: your name, designation and mobile go on every quotation as &ldquo;Prepared by&rdquo;.<br><b>2.</b> Scroll the products and use <b>+</b> to choose quantities. Within '+esc(s.homeState)+' you can switch off <b>Stamping</b> for an item.<br><b>3.</b> Tap <b>QUOTATION</b>: fill the customer details once (or pick a previous customer).<br><b>4.</b> Set a discount (on basic value only), enquiry ref, delivery, payment and freight. The quotation updates at once.<br><b>5.</b> Tap <b>WhatsApp PDF to customer</b> or <b>Email</b>. Every quotation stays in <b>Quotes</b>.<br><br>Prices update automatically when you have internet. Current price list: <b>'+esc(s.priceRef)+'</b>, '+fmtDT(DATA.version)+'.</div>'}
+
+function revNo(no){var base=String(no).replace(/-R\d+$/,""),mx=0;hist.forEach(function(h){var m=String(h.po.no).match(/-R(\d+)$/);if(m&&String(h.po.no).replace(/-R\d+$/,"")===base)mx=Math.max(mx,+m[1])});return base+"-R"+(mx+1)}
+function reviseQ(i){var old=hist[i]&&hist[i].po;if(!old)return;
+ var cur=-1;hist.forEach(function(h,k){if(h.po.cartKey==="current")cur=k});
+ if(cur>=0&&cur!==i&&cartLines().length&&!confirm("A quotation is in progress ("+hist[cur].po.no+"). Keep it in Quotes and start the revision?"))return;
+ if(cur>=0){hist[cur].po.cartKey="";if(hist[cur].po.status==="open")hist[cur].po.status="draft"}
+ cart={};var miss=0;old.lines.forEach(function(l){var pp=prodById(l.pid);if(!pp)DATA.products.forEach(function(x){if(icode(x)===lIc(l))pp=x});if(pp)cart[pp.id]={q:l.q,st:l.st!==false};else miss++});saveCart();
+ cust=JSON.parse(JSON.stringify(old.cust||{}));sSet("cust",cust);
+ if(!cartLines().length){toast("These products are no longer in the price list");view="shop";render();return}
+ var np=buildPO({no:revNo(old.no),disc:JSON.parse(JSON.stringify(old.disc||{t:"pct",v:0})),subject:old.subject,enq:old.enq,delivery:old.delivery,payment:old.payment,freight:old.freight,remarks:old.remarks,revOf:old.no,revDate:old.date});
+ np.cartKey="current";hist.unshift({po:np});hist=hist.slice(0,200);curIdx=0;saveHist();poMode="quote";view="po";render();
+ var mn=$("#main");if(mn)mn.scrollTop=0;toast("Revision "+np.no+" ready - change discount or items, then send"+(miss?" ("+miss+" item(s) no longer in the price list)":""))}
 /* ================= auto-update (dealer) ================= */
 /* ================= user authorization + sync (v4) ================= */
-var APP_BUILD=1, DEVCODE="", syncing=null, updAsked=false;
+var APP_BUILD=2, DEVCODE="", syncing=null, updAsked=false;
 var CODE_ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function normCode(c){return String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
 function fmtCode(c){c=normCode(c);return c.slice(0,5)+"-"+c.slice(5)}
@@ -4135,7 +4148,7 @@ function renderSetup(){var h='<header class="appbar"><div class="blogo"></div><d
 function backup(){var b=new Blob([JSON.stringify({app:"NQUOTE-backup",at:new Date().toISOString(),profile:prof,history:hist,cart:cart,device:DEVCODE})],{type:"application/json"});download(b,"QUOTE_my_backup_"+fmtDate(new Date())+".json");toast("Backup saved to Downloads")}
 function restore(file){var fr=new FileReader();fr.onload=function(){try{var j=JSON.parse(fr.result);if(j.app!=="NQUOTE-backup")throw 0;if(!confirm("Restore details and "+(j.history||[]).length+" order(s) from this backup? Current data on this device will be replaced."))return;prof=j.profile||{};hist=j.history||[];cart=j.cart||{};if(j.device&&normCode(j.device).length===10){DEVCODE=normCode(j.device);sSet("device_code",DEVCODE)}saveProf();saveHist();saveCart();toast("Backup restored");render()}catch(e){toast("Not a valid QUOTE backup file")}};fr.readAsText(file)}
 /* ================= events ================= */
-document.addEventListener("click",function(ev){var el=ev.target.closest("[data-sg],[data-goto],[data-dlw],[data-dle],[data-dld],[data-bks],[data-a],[data-f],[data-dq],[data-add],[data-rm],[data-hp],[data-hr],[data-ho],[data-up],[data-dn],[data-ed],[data-del],[data-admb],[data-ds],[data-cap],[data-lic],[data-cqd],[data-cinfo]");if(!el)return;var a=el.dataset.a;
+document.addEventListener("click",function(ev){var el=ev.target.closest("[data-sg],[data-goto],[data-dlw],[data-dle],[data-dld],[data-bks],[data-a],[data-f],[data-dq],[data-add],[data-rm],[data-hp],[data-hr],[data-hv],[data-ho],[data-up],[data-dn],[data-ed],[data-del],[data-admb],[data-ds],[data-cap],[data-lic],[data-cqd],[data-cinfo]");if(!el)return;var a=el.dataset.a;
  if(a==="ov-bg"&&ev.target!==el)return;
  if(el.dataset.ds!=null){openDS(el.dataset.ds);return}
  if(el.dataset.lic!=null){var dd=dealers()[+el.dataset.lic];if(dd)openData(dd.lic,dd.licName||((dd.company||"dealer")+" licence"));return}
@@ -4156,7 +4169,7 @@ document.addEventListener("click",function(ev){var el=ev.target.closest("[data-s
  if(el.dataset.rm){delete cart[el.dataset.rm];saveCart();if(!cartLines().length){hist.splice(curIdx,1);saveHist();curIdx=-1;view="shop";render();return}refreshCurPO();renderPO();return}
  if(el.dataset.ho!=null){curIdx=+el.dataset.ho;var po0=hist[curIdx].po;if(po0.cartKey==="current"&&!cartLines().length){po0.cartKey="";saveHist()}poMode="quote";view="po";render();return}
  if(el.dataset.hp!=null){sharePDF(hist[+el.dataset.hp].po);return}
- if(el.dataset.hr!=null){var po=hist[+el.dataset.hr].po;cart={};po.lines.forEach(function(l){var pp=prodById(l.pid);if(!pp)DATA.products.forEach(function(x){if(icode(x)===lIc(l))pp=x});if(pp)cart[pp.id]={q:l.q,st:l.st!==false}});saveCart();view="shop";filt="CART";render();cust={};sSet("cust",cust);toast("Items loaded at current prices - add the new customer");return}
+ if(el.dataset.hv!=null){reviseQ(+el.dataset.hv);return} if(el.dataset.hr!=null){var po=hist[+el.dataset.hr].po;cart={};po.lines.forEach(function(l){var pp=prodById(l.pid);if(!pp)DATA.products.forEach(function(x){if(icode(x)===lIc(l))pp=x});if(pp)cart[pp.id]={q:l.q,st:l.st!==false}});saveCart();view="shop";filt="CART";render();cust={};sSet("cust",cust);toast("Items loaded at current prices - add the new customer");return}
  if(el.dataset.up!=null||el.dataset.dn!=null){var i=+(el.dataset.up!=null?el.dataset.up:el.dataset.dn),j=el.dataset.up!=null?i-1:i+1,P=DATA.products;if(j<0||j>=P.length)return;if(P[i].group!==P[j].group){toast("To move to another group, use Edit and change the Group heading");return}var t=P[i];P[i]=P[j];P[j]=t;saveDraft();renderAdmList();return}
  if(el.dataset.ed!=null){openProdForm(+el.dataset.ed);return}
  if(el.dataset.del!=null){var k=+el.dataset.del;if(confirm("Delete "+icode(DATA.products[k])+"?")){DATA.products.splice(k,1);saveDraft();renderAdmList()}return}
